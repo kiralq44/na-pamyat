@@ -98,7 +98,14 @@ header p{font-size:1rem;color:#4f583f;margin:0}
 <div id="next-cards" aria-hidden="true"></div>
 </main>
 <script>
-const postcards = [
+// Добавь сюда свои фотографии. Слева — путь к файлу, справа — текст на обороте.
+// Удали «//» перед примерами и замени имена файлов и подписи на свои.
+const photos = {
+  // "photos/01.jpg": "Помнишь тот вечер?",
+  // "photos/02.jpg": "Текст второй записки.",
+};
+
+const demoPostcards = [
   { title: 'Один хороший день', note: 'Хорошо, что в моей жизни есть такие дни. И что в них есть ты.' },
   { title: 'Та самая прогулка', note: 'С тобой даже дорога домой иногда становится приключением.' },
   { title: 'Случайный кадр', note: 'Побольше бы моментов, когда забываешь посмотреть на время.' },
@@ -109,6 +116,13 @@ const postcards = [
   { title: 'Почти без плана', note: 'Давай как-нибудь снова просто выйдем из дома и посмотрим, куда нас занесёт.' },
   { title: 'Просто так', note: 'Обычный день, который почему-то хочется запомнить.' }
 ];
+const personalPostcards = Object.entries(photos).map(([image, note], index) => ({
+  image,
+  note,
+  title: "Кадр " + (index + 1),
+}));
+const postcards = personalPostcards.length > 0 ? personalPostcards : demoPostcards;
+
 const colors = [
   ['#c4cba3', '#48543a'], ['#efc3b0', '#794936'], ['#e9d39a', '#655326'],
   ['#c6d9d3', '#355b54'], ['#ddccdf', '#664968']
