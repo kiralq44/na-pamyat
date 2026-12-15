@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>На память</title>
+<meta name="description" content="Бегущие ряды фотографий с записками на обороте.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Golos+Text:wght@400;500&display=swap');
+*{box-sizing:border-box}
+:root{color:#2c351e;background:#eeeddb;font-family:"Golos Text",Arial,sans-serif}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 24%,#faf8e9,transparent 71%),repeating-linear-gradient(45deg,transparent 0 3px,#34432305 3px 4px)}
+main{padding:clamp(20px,4vh,48px) 0 0;text-align:center}
+header{margin:0 auto 15px;padding:0 20px}
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:#596342;font-size:24px}
+.ornament::before,.ornament::after{content:"";width:48px;height:1px;background:#a0a586}
+h1{font:600 clamp(3.45rem,9vw,6rem)/.93 "Cormorant Garamond",Georgia,serif;letter-spacing:-.055em;margin:12px 0 20px}
+header p{font-size:1rem;color:#4f583f;margin:0}
+
+.progress{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:5;display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;margin:0 auto;background:#34412a;color:#fff9e8;border:1px solid #49573c;border-radius:32px;padding:0 17px;min-height:44px;box-shadow:0 4px 14px #25301832;font-size:.875rem}
+.progress strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.progress a{color:inherit;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.progress a[hidden]{display:none}
+.progress button{background:none;color:inherit;border:0;border-left:1px solid #fff9e854;padding:0 0 0 11px;min-height:44px;font:inherit;cursor:pointer}
+.progress :focus-visible{outline:2px solid #fff9e8;outline-offset:3px}
+.gallery{display:grid;gap:14px;margin:17px auto 0}
+.row{overflow:hidden;padding:7px 0 15px;content-visibility:auto;contain-intrinsic-block-size:auto clamp(216px,30vw,320px)}
+.track,.run{display:flex;width:max-content}
+.run{gap:16px;padding-right:16px}
+.track{animation:drift var(--duration) linear infinite}
+.row:nth-child(even) .track{animation-direction:reverse;animation-delay:-2s}
+.gallery[data-paused] .track,.row:has(:focus-visible) .track{animation-play-state:paused}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .track{animation:none}
+  .row{overflow-x:auto}
+  .run[aria-hidden=true]{display:none}
+  #pause{display:none}
+}
+
+.placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.card[data-found] .flip{background:#e2e8cc}
+.card .check{display:none}
+.card[data-found] .check{display:block}
+.card[data-found] .flip svg:first-child{display:none}
+#next-cards{height:1px}
+.letter{max-width:600px;margin:28px auto}
+
+.letter{scroll-margin-top:70px;padding:clamp(23px,6vw,48px);background:#fffae9;border:1px solid #ded9c8;box-shadow:0 12px 24px #32332122;text-align:left}
+.letter h2{font:600 clamp(2.4rem,8vw,4.2rem)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 .45em}
+.letter p{font:italic 600 clamp(1.38rem,5vw,1.8rem)/1.3 "Cormorant Garamond",Georgia,serif;margin:0 0 .9em}
+.letter p:last-child{margin-bottom:0}
+.card{width:clamp(225px,25vw,325px);flex:none}
+.placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+
+.card{position:relative;display:block;width:clamp(152px,18vw,276px);flex:none;aspect-ratio: .89;border:0;background:none;padding:0;color:inherit;cursor:pointer;perspective:1200px;rotate:var(--tilt);transition:rotate .25s,translate .25s;text-align:center}
+.card:focus-visible{outline:2px solid #495433;outline-offset:7px}
+@media (hover:hover){.card:hover{rotate:0deg;translate:0 -6px}}
+.turn{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.72,.24,1)}
+.card[aria-pressed=true] .turn{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;box-shadow:0 12px 24px #32332122,0 2px 6px #32332120;background:#fffcf0;border:1px solid #ded9c8;border-radius:4px;padding:5.5%;display:flex;flex-direction:column}
+.front{transform:rotateY(0deg)}
+.placeholder{position:relative;display:grid;place-items:center;flex:1;overflow:hidden;color:var(--ink);background:repeating-linear-gradient(135deg,transparent 0 9px,#fff3 9px 10px),radial-gradient(ellipse at 50% 43%,#ffffff24,transparent 75%),var(--wash);border:1px solid #20261622}
+.placeholder::before{content:"";width:73%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;opacity:.25;position:absolute}
+.placeholder::after{content:"";position:absolute;inset:7%;border:1px solid currentColor;opacity:.24}
+.placeholder svg{width:26%;height:auto;fill:none;stroke:currentColor;stroke-width:1.15;z-index:1}
+.caption{min-height:17%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 2px 0;font:500 .875rem "Golos Text",Arial,sans-serif;text-align:left}
+.flip{width:30px;height:30px;flex:none;border:1px solid #c9c8b3;border-radius:50%;display:grid;place-items:center}
+.flip svg{width:15px;fill:none;stroke:currentColor;stroke-width:1.3}
+.back{transform:rotateY(180deg);align-items:center;justify-content:center;padding:11%;background:#fffae9}
+.back::before{content:"";position:absolute;inset:5.5%;border:1px solid var(--ink);opacity:.28;pointer-events:none}
+.back .star{color:var(--ink);font-size:1.55rem}
+.note{font:italic 600 clamp(1.1rem,2.1vw,1.9rem)/1.07 "Cormorant Garamond",Georgia,serif;text-wrap:balance;margin:8px 0 9px}
+.again{font:400 .75rem "Golos Text",Arial,sans-serif;color:#505841}
+@media(prefers-reduced-motion:reduce){.card,.turn{transition:none}.card:hover{translate:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="ornament" aria-hidden="true">✦</div>
+<h1>На память</h1>
+<p>Листай вниз и лови кадры. Открой все записки, чтобы прочитать письмо.</p>
+</header>
+<div class="progress">
+  <span>Найдено</span>
+  <strong id="score" aria-live="polite">0 из ?</strong>
+  <button type="button" id="pause">Пауза</button>
+  <a id="letter-link" href="#letter" hidden>К письму</a>
+</div>
+<article class="letter" id="letter" tabindex="-1" hidden>
+  <h2>Письмо тебе</h2>
+  <p>Пока собирал эти кадры, поймал себя на мысли, что самые дорогие воспоминания редко выглядят как что-то особенное. Где-то мы просто шли по улице. Где-то задержались за столом, потому что разговор никак не заканчивался. А иногда достаточно было одного взгляда, чтобы оба поняли шутку и засмеялись.</p>
+  <p>Мне нравится, что с тобой можно говорить обо всём, а можно просто помолчать. Что иногда мы вспоминаем одну и ту же историю совсем по-разному и всё равно смеёмся в одном месте. И что даже спустя время я могу увидеть какую-нибудь мелочь, вспомнить тебя и сразу захотеть написать.</p>
+  <p>Спасибо тебе за время, за разговоры, за дурацкие шутки и за то, как легко рядом с тобой быть собой. Я очень рад, что у нас было столько поводов сделать эти снимки. И мне любопытно, где мы сделаем следующий.</p>
+</article>
+<section class="gallery" aria-label="Фотолента"></section>
+<div id="next-cards" aria-hidden="true"></div>
+</main>
+<script>
+const postcards = [
+  { title: 'Один хороший день', note: 'Хорошо, что в моей жизни есть такие дни. И что в них есть ты.' },
+  { title: 'Та самая прогулка', note: 'С тобой даже дорога домой иногда становится приключением.' },
+  { title: 'Случайный кадр', note: 'Побольше бы моментов, когда забываешь посмотреть на время.' },
+  { title: 'Где-то по дороге', note: 'Самое смешное всегда случается между пунктом А и пунктом Б.' },
+  { title: 'Ещё по чашке', note: 'Зашли на пять минут. Просидели два часа.' },
+  { title: 'Дождь переждали', note: 'Кажется, мы так и не вспомнили, куда собирались.' },
+  { title: 'Когда стемнело', note: 'Домой уже пора, но у меня ещё одна история.' },
+  { title: 'Почти без плана', note: 'Давай как-нибудь снова просто выйдем из дома и посмотрим, куда нас занесёт.' },
+  { title: 'Просто так', note: 'Обычный день, который почему-то хочется запомнить.' }
+];
+const colors = [
+  ['#c4cba3', '#48543a'], ['#efc3b0', '#794936'], ['#e9d39a', '#655326'],
+  ['#c6d9d3', '#355b54'], ['#ddccdf', '#664968']
+];
+const gallery = document.querySelector('.gallery');
+const score = document.querySelector('#score');
+const sentinel = document.querySelector('#next-cards');
+const pause = document.querySelector('#pause');
+const letter = document.querySelector('#letter');
+const letterLink = document.querySelector('#letter-link');
+const found = new Set();
+const renderedCards = postcards.map(() => []);
+const cardsPerRun = Math.min(9, Math.max(6, postcards.length));
+let rowCount = 0;
+let paused = false;
+let openCard = null;
+const landscape = '<svg aria-hidden="true" viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="34" rx="3"/><circle cx="32" cy="17" r="3.5"/><path d="m4 34 12-12 9 10 5-5 14 12"/></svg>';
+const flipIcon = '<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 8a5 5 0 1 1 1 6M5 8V4m0 4h4"/></svg>';
+
+function makeCard(postcard, index, duplicate) {
+  const [wash, ink] = colors[index % colors.length];
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'card';
+  button.setAttribute('aria-label', postcard.title);
+  button.setAttribute('aria-pressed', 'false');
+  if (duplicate) {
+    button.tabIndex = -1;
+    button.addEventListener('mousedown', event => event.preventDefault());
+  }
+  if (found.has(index)) button.dataset.found = '';
+  else renderedCards[index].push(button);
+  button.style.setProperty('--wash', wash);
+  button.style.setProperty('--ink', ink);
+  button.style.setProperty('--tilt', ['-2deg', '1deg', '2deg'][index % 3]);
+
+  button.innerHTML = `
+    <span class="turn">
+      <span class="face front" aria-hidden="true">
+        <span class="placeholder">${landscape}</span>
+        <span class="caption"><span></span><span class="flip">${flipIcon}<svg class="check" aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span></span>
+      </span>
+      <span class="face back" aria-hidden="true">
+        <span class="star" aria-hidden="true">✦</span>
+        <span class="note"></span>
+        <span class="again">Нажми ещё раз, чтобы вернуться</span>
+      </span>
+    </span>`;
+  button.querySelector('.caption span').textContent = postcard.title;
+  button.querySelector('.note').textContent = postcard.note;
+  if (postcard.image) {
+    const photo = document.createElement('img');
+    photo.src = postcard.image;
+    photo.alt = '';
+    photo.loading = 'lazy';
+    photo.decoding = 'async';
+    button.querySelector('.placeholder').append(photo);
+  }
+  function setOpen(isOpen) {
+    button.setAttribute('aria-pressed', String(isOpen));
+    button.setAttribute('aria-label', isOpen ? postcard.title + '. ' + postcard.note : postcard.title);
+  }
+  button.addEventListener('click', () => {
+    const previous = openCard;
+    previous?.close();
+    openCard = null;
+    if (previous?.button !== button) {
+      openCard = { button, close: () => setOpen(false) };
+      setOpen(true);
+      if (!found.has(index)) {
+        found.add(index);
+        for (const card of renderedCards[index]) card.dataset.found = '';
+        renderedCards[index] = [];
+        updateProgress();
+      }
+    }
+    updateMotion();
+  });
+  return button;
+}
+
+function updateMotion() {
+  gallery.toggleAttribute('data-paused', paused || Boolean(openCard));
+  pause.textContent = paused || openCard ? 'Продолжить' : 'Пауза';
+}
+pause.addEventListener('click', () => {
+  paused = !(paused || openCard);
+  openCard?.close();
+  openCard = null;
+  updateMotion();
+});
+
+function updateProgress() {
+  const complete = found.size === postcards.length;
+  score.textContent = found.size + ' из ' + (complete ? postcards.length : '?');
+  letter.hidden = !complete;
+  letterLink.hidden = !complete;
+}
+
+function makeRow(number) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  const track = document.createElement('div');
+  track.className = 'track';
+  track.style.setProperty('--duration', (cardsPerRun * (number % 2 ? 3.8 : 4.5)) + 's');
+  for (const duplicate of [false, true]) {
+    const run = document.createElement('div');
+    run.className = 'run';
+    if (duplicate) run.setAttribute('aria-hidden', 'true');
+    for (let column = 0; column < cardsPerRun; column++) {
+      const index = (column + number * 4) % postcards.length;
+      run.append(makeCard(postcards[index], index, duplicate));
+    }
+    track.append(run);
+  }
+  row.append(track);
+  return row;
+}
+
+function appendRows(count) {
+  const batch = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) batch.append(makeRow(rowCount++));
+  gallery.append(batch);
+}
+appendRows(3);
+const observer = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) {
+    observer.unobserve(sentinel);
+    appendRows(2);
+    observer.observe(sentinel);
+  }
+}, { rootMargin: '0px 0px 320px 0px' });
+observer.observe(sentinel);
+
+gallery.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && openCard) {
+    openCard.close();
+    openCard = null;
+    updateMotion();
+  }
+});
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function visit(target) {
+  target.focus({preventScroll: true});
+  target.scrollIntoView({block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+}
+letterLink.addEventListener('click', event => {
+  event.preventDefault();
+  visit(letter);
+});
+</script>
+</body>
+</html>
