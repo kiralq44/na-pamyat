@@ -20,9 +20,8 @@ header .dedication{font:italic 600 clamp(1.35rem,4vw,2rem)/1.2 "Cormorant Garamo
 
 .progress{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:5;display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;margin:0 auto;background:#34412a;color:#fff9e8;border:1px solid #49573c;border-radius:32px;padding:0 17px;min-height:44px;box-shadow:0 4px 14px #25301832;font-size:.875rem}
 .progress strong{font-variant-numeric:tabular-nums;white-space:nowrap}
-.progress a{color:inherit;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
-.progress a[hidden]{display:none}
 .progress button{background:none;color:inherit;border:0;border-left:1px solid #fff9e854;padding:0 0 0 11px;min-height:44px;font:inherit;cursor:pointer}
+.progress button[hidden]{display:none}
 .progress :focus-visible{outline:2px solid #fff9e8;outline-offset:3px}
 .gallery{display:grid;gap:14px;margin:17px auto 0}
 .row{overflow:hidden;padding:7px 0 15px;content-visibility:auto;contain-intrinsic-block-size:auto clamp(216px,30vw,320px)}
@@ -45,9 +44,32 @@ header .dedication{font:italic 600 clamp(1.35rem,4vw,2rem)/1.2 "Cormorant Garamo
 .card[data-found] .check{display:block}
 .card[data-found] .flip svg:first-child{display:none}
 #next-cards{height:1px}
-.letter{max-width:600px;margin:28px auto}
-
-.letter{scroll-margin-top:70px;padding:clamp(23px,6vw,48px);background:#fffae9;border:1px solid #ded9c8;box-shadow:0 12px 24px #32332122;text-align:left}
+.letter-dialog{width:min(650px,calc(100% - 24px));max-width:none;max-height:none;overflow:visible;padding:0;border:0;background:transparent;color:inherit}
+.letter-dialog::backdrop{background:#1c2318bf;backdrop-filter:blur(4px)}
+body:has(.letter-dialog[open]){overflow:hidden}
+.letter-stage{position:relative;display:grid;max-height:min(86dvh,780px);isolation:isolate}
+.letter{grid-area:1/1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(23px,6vw,48px);padding-top:58px;background:repeating-linear-gradient(0deg,#fffae9 0 27px,#f6efdb 27px 28px);border:1px solid #ded9c8;box-shadow:0 12px 32px #15181155;text-align:left;border-radius:4px}
+.letter-dialog[open] .letter{animation:unfold 1.65s both}
+.envelope{position:absolute;z-index:2;inset:50% auto auto 50%;width:min(77%,340px);aspect-ratio:1.55;transform:translate(-50%,-50%);background:#d6b77d;border-radius:6px;box-shadow:0 12px 28px #15181166;perspective:700px;pointer-events:none}
+.letter-dialog[open] .envelope{animation:envelope-recede 1.65s both}
+.envelope::before,.envelope::after{content:"";position:absolute;inset:0;border-radius:6px}
+.envelope::before{background:#eed4a1;clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%)}
+.envelope::after{background:#dfbf84;clip-path:polygon(0 100%,50% 44%,100% 100%)}
+.envelope-flap{position:absolute;z-index:1;inset:0;background:#f6dfb4;clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:top;animation:open-flap .55s .2s both}
+.envelope-seal{position:absolute;z-index:2;top:51%;left:50%;display:grid;place-items:center;translate:-50% -50%;width:38px;height:38px;border-radius:50%;background:#87473d;color:#ffefcc;box-shadow:0 3px 4px #54221c50;animation:break-seal .25s .2s both}
+.letter-close{position:absolute;z-index:3;top:8px;right:9px;min-height:44px;padding:0 12px;color:#34412a;background:#fff9e8;border:1px solid #b0ab93;border-radius:20px;font:500 .875rem "Golos Text",Arial,sans-serif;cursor:pointer}
+@keyframes open-flap{to{transform:rotateX(170deg)}}
+@keyframes break-seal{to{opacity:0;scale:.7}}
+@keyframes envelope-recede{0%,49%{opacity:1}72%,100%{opacity:0;transform:translate(-50%,-30%) scale(.91)}}
+@keyframes unfold{
+  0%,35%{opacity:0;transform:translateY(60px) scale(.46,.13);clip-path:inset(40% 4%)}
+  54%{opacity:1;transform:translateY(-13px) scale(.62,.27);clip-path:inset(27% 2%)}
+  100%{opacity:1;transform:none;clip-path:inset(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .letter-dialog[open] .letter{animation:none}
+  .envelope{display:none}
+}
 .letter h2{font:600 clamp(2.4rem,8vw,4.2rem)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 .45em}
 .letter p{font:italic 600 clamp(1.38rem,5vw,1.8rem)/1.3 "Cormorant Garamond",Georgia,serif;margin:0 0 .9em}
 .letter p:last-child{margin-bottom:0}
@@ -88,10 +110,14 @@ header .dedication{font:italic 600 clamp(1.35rem,4vw,2rem)/1.2 "Cormorant Garamo
   <span>Найдено</span>
   <strong id="score" aria-live="polite">0 из ?</strong>
   <button type="button" id="pause">Пауза</button>
-  <a id="letter-link" href="#letter" hidden>К письму</a>
+  <button type="button" id="letter-button" hidden>Открыть письмо</button>
 </div>
-<article class="letter" id="letter" tabindex="-1" hidden>
-  <h2>Письмо тебе</h2>
+<dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-title">
+<div class="letter-stage">
+<div class="envelope" aria-hidden="true"><div class="envelope-flap"></div><span class="envelope-seal">✦</span></div>
+<button type="button" class="letter-close" id="letter-close" autofocus>Закрыть</button>
+<article class="letter" id="letter" tabindex="0">
+  <h2 id="letter-title">Письмо тебе</h2>
   <p>Ну вот, дошёл до конца списка. А если бы фоток было больше, я бы ещё и не такое забабахал. А ты говорил: «Нафига всё снимать?» Ну… я снимаю всё как раз ради таких моментов. Чтобы потом можно было вернуться и вспомнить, как нам было весело и прикольно.</p>
   <p>Поэтому хочу тебе сообщить, что ты замечательный человек.</p>
   <p>Скорее всего, тут два варианта. Или я сижу у тебя дома и снимаю этот момент на камеру, или я кинул тебе ссылку по дороге домой, а ты сидишь на стуле в очках и читаешь всё это. Если, конечно, у тебя хватило терпения открыть все кадры и дойти до этого момента.</p>
@@ -104,6 +130,8 @@ header .dedication{font:italic 600 clamp(1.35rem,4vw,2rem)/1.2 "Cormorant Garamo
   <p>Ещё раз выздоравливай, следи за собой и не перегибай со сменами. Ты мне важен. Я хочу, чтобы ты был счастлив и не переживал из-за всего один. Если будет трудно, скажи. Я постараюсь помочь. Ты же знаешь, я и из кожи вон полезу, лишь бы у тебя всё было хорошо.</p>
   <p>Ещё раз спасибо, что ты есть. Ты замечательный и крутой.</p>
 </article>
+</div>
+</dialog>
 <section class="gallery" aria-label="Фотолента"></section>
 <div id="next-cards" aria-hidden="true"></div>
 </main>
@@ -167,7 +195,8 @@ const score = document.querySelector('#score');
 const sentinel = document.querySelector('#next-cards');
 const pause = document.querySelector('#pause');
 const letter = document.querySelector('#letter');
-const letterLink = document.querySelector('#letter-link');
+const letterDialog = document.querySelector('#letter-dialog');
+const letterButton = document.querySelector('#letter-button');
 const found = new Set();
 const renderedCards = postcards.map(() => []);
 const photoOrder = postcards.map((_, index) => index);
@@ -245,7 +274,7 @@ function makeCard(postcard, index, duplicate) {
 }
 
 function updateMotion() {
-  gallery.toggleAttribute('data-paused', paused || Boolean(openCard));
+  gallery.toggleAttribute('data-paused', paused || Boolean(openCard) || letterDialog.open);
   pause.textContent = paused || openCard ? 'Продолжить' : 'Пауза';
 }
 pause.addEventListener('click', () => {
@@ -258,8 +287,7 @@ pause.addEventListener('click', () => {
 function updateProgress() {
   const complete = found.size === postcards.length;
   score.textContent = found.size + ' из ' + (complete ? postcards.length : '?');
-  letter.hidden = !complete;
-  letterLink.hidden = !complete;
+  letterButton.hidden = !complete;
 }
 
 function makeRow(number) {
@@ -305,15 +333,16 @@ gallery.addEventListener('keydown', event => {
   }
 });
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-function visit(target) {
-  target.focus({preventScroll: true});
-  target.scrollIntoView({block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-}
-letterLink.addEventListener('click', event => {
-  event.preventDefault();
-  visit(letter);
+letterButton.addEventListener('click', () => {
+  letterDialog.showModal();
+  letter.scrollTop = 0;
+  updateMotion();
 });
+document.querySelector('#letter-close').addEventListener('click', () => letterDialog.close());
+letterDialog.addEventListener('click', event => {
+  if (event.target === letterDialog) letterDialog.close();
+});
+letterDialog.addEventListener('close', updateMotion);
 </script>
 </body>
 </html>
