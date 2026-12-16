@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>На память</title>
+<title>Хорошие моменты</title>
 <meta name="description" content="Бегущие ряды фотографий с записками на обороте.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Golos+Text:wght@400;500&display=swap');
@@ -15,7 +15,8 @@ header{margin:0 auto 15px;padding:0 20px}
 .ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:#596342;font-size:24px}
 .ornament::before,.ornament::after{content:"";width:48px;height:1px;background:#a0a586}
 h1{font:600 clamp(3.45rem,9vw,6rem)/.93 "Cormorant Garamond",Georgia,serif;letter-spacing:-.055em;margin:12px 0 20px}
-header p{font-size:1rem;color:#4f583f;margin:0}
+header p{font-size:1rem;color:#4f583f;margin:0 auto;max-width:36rem;text-wrap:pretty}
+header .dedication{font:italic 600 clamp(1.35rem,4vw,2rem)/1.2 "Cormorant Garamond",Georgia,serif;margin-bottom:12px}
 
 .progress{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:5;display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;margin:0 auto;background:#34412a;color:#fff9e8;border:1px solid #49573c;border-radius:32px;padding:0 17px;min-height:44px;box-shadow:0 4px 14px #25301832;font-size:.875rem}
 .progress strong{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -64,7 +65,7 @@ header p{font-size:1rem;color:#4f583f;margin:0}
 .placeholder::before{content:"";width:73%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;opacity:.25;position:absolute}
 .placeholder::after{content:"";position:absolute;inset:7%;border:1px solid currentColor;opacity:.24}
 .placeholder svg{width:26%;height:auto;fill:none;stroke:currentColor;stroke-width:1.15;z-index:1}
-.caption{min-height:17%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 2px 0;font:500 .875rem "Golos Text",Arial,sans-serif;text-align:left}
+.caption{min-height:17%;display:flex;justify-content:center;align-items:center;padding-top:8px}
 .flip{width:30px;height:30px;flex:none;border:1px solid #c9c8b3;border-radius:50%;display:grid;place-items:center}
 .flip svg{width:15px;fill:none;stroke:currentColor;stroke-width:1.3}
 .back{transform:rotateY(180deg);align-items:center;justify-content:center;padding:11%;background:#fffae9}
@@ -79,7 +80,8 @@ header p{font-size:1rem;color:#4f583f;margin:0}
 <main>
 <header>
 <div class="ornament" aria-hidden="true">✦</div>
-<h1>На память</h1>
+<h1>Хорошие моменты</h1>
+<p class="dedication">Валер, ты очень хороший человек. Мне повезло, что мы тогда оказались за одним столом.</p>
 <p>Листай вниз и лови кадры. Открой все записки, чтобы прочитать письмо.</p>
 </header>
 <div class="progress">
@@ -90,20 +92,57 @@ header p{font-size:1rem;color:#4f583f;margin:0}
 </div>
 <article class="letter" id="letter" tabindex="-1" hidden>
   <h2>Письмо тебе</h2>
-  <p>Пока собирал эти кадры, поймал себя на мысли, что самые дорогие воспоминания редко выглядят как что-то особенное. Где-то мы просто шли по улице. Где-то задержались за столом, потому что разговор никак не заканчивался. А иногда достаточно было одного взгляда, чтобы оба поняли шутку и засмеялись.</p>
-  <p>Мне нравится, что с тобой можно говорить обо всём, а можно просто помолчать. Что иногда мы вспоминаем одну и ту же историю совсем по-разному и всё равно смеёмся в одном месте. И что даже спустя время я могу увидеть какую-нибудь мелочь, вспомнить тебя и сразу захотеть написать.</p>
-  <p>Спасибо тебе за время, за разговоры, за дурацкие шутки и за то, как легко рядом с тобой быть собой. Я очень рад, что у нас было столько поводов сделать эти снимки. И мне любопытно, где мы сделаем следующий.</p>
+  <p>Ну вот, дошёл до конца списка. А если бы фоток было больше, я бы ещё и не такое забабахал. А ты говорил: «Нафига всё снимать?» Ну… я снимаю всё как раз ради таких моментов. Чтобы потом можно было вернуться и вспомнить, как нам было весело и прикольно.</p>
+  <p>Поэтому хочу тебе сообщить, что ты замечательный человек.</p>
+  <p>Скорее всего, тут два варианта. Или я сижу у тебя дома и снимаю этот момент на камеру, или я кинул тебе ссылку по дороге домой, а ты сидишь на стуле в очках и читаешь всё это. Если, конечно, у тебя хватило терпения открыть все кадры и дойти до этого момента.</p>
+  <p>Ставлю на второй вариант. Я не знаю, как ты на это отреагируешь, и не уверен, что эмоционально и физически выдержу наплыв твоих эмоций. Если он вообще будет, но рисковать не буду. А может, для тебя это будет обычный подарок, на котором ты особо не станешь зацикливаться.</p>
+  <p>Выздоравливай. Мне правда очень важно, как ты себя чувствуешь. Допки не бери, отлежись дома. Рабочую рутину можешь скинуть на меня, тебе достаточно сказать или хотя бы намекнуть. И КОГДА Я ГОВОРЮ «ИДИ ОБЕДАТЬ», ТЫ ИДЁШЬ ОБЕДАТЬ. Хватит выпендриваться и сидеть до талого, оправдываясь очередью или задачами.</p>
+  <p>Надеюсь, ты ОЧЕНЬ сентиментальный и сейчас прям РЫДАЕШЬ от счастья, что я сделал тебе такой подарок. Пф… ты и рыдать, аж самому смешно. И ещё посмей выёбываться. Я так-то много часов на это потратил, ещё и текст писал.</p>
+  <p>А если серьёзно, надеюсь, тебе от всего этого приятно и тепло.</p>
+  <p>Мы знакомы не так давно, как мне хотелось бы, но ты уже важный для меня человек. Я очень ценю то, как ты обо мне заботишься.</p>
+  <p>Спасибо, что ты появился в моей жизни. Надеюсь, у нас всё останется так же или станет ещё лучше. Я про наши отношения, а то вдруг подумаешь про хаб. Фу, такого не надо.</p>
+  <p>Ещё раз выздоравливай, следи за собой и не перегибай со сменами. Ты мне важен. Я хочу, чтобы ты был счастлив и не переживал из-за всего один. Если будет трудно, скажи. Я постараюсь помочь. Ты же знаешь, я и из кожи вон полезу, лишь бы у тебя всё было хорошо.</p>
+  <p>Ещё раз спасибо, что ты есть. Ты замечательный и крутой.</p>
 </article>
 <section class="gallery" aria-label="Фотолента"></section>
 <div id="next-cards" aria-hidden="true"></div>
 </main>
 <script>
-// Добавь сюда свои фотографии. Слева — путь к файлу, справа — текст на обороте.
-// Удали «//» перед примерами и замени имена файлов и подписи на свои.
+// Впиши подписи между кавычками справа от имени каждого файла.
 const photos = {
-  // "photos/01.jpg": "Помнишь тот вечер?",
-  // "photos/02.jpg": "Текст второй записки.",
+  "photos/photo_1_2026-12-16_17-38-59.jpg": "И вот мы снова остались вдоем до нулей. Эх...",
+  "photos/photo_2_2026-12-16_17-38-59.jpg": "За ним столько утиля, а даже не хочешь убрать. Ленивый.",
+  "photos/photo_3_2026-12-16_17-38-59.jpg": "Кто-то видит коробки. Ты видишь диван, подлокотник и место для селфи.",
+  "photos/photo_4_2026-12-16_17-38-59.jpg": "А ты вкурсе, что спать надо дома?",
+  "photos/photo_5_2026-12-16_17-38-59.jpg": "По этому взгляду уже понятно: мне сейчас прилетит щелбан смачный.",
+  "photos/photo_6_2026-12-16_17-38-59.jpg": "Эм... Лдано. Правильно, что ротик свой открываешь для меня.",
+  "photos/photo_7_2026-12-16_17-38-59.jpg": "Какбуд-то работает. Верим.",
+  "photos/photo_8_2026-12-16_17-38-59.jpg": "Мест в зале полно. Ты на всякий случай занял сразу три.",
+  "photos/photo_9_2026-12-16_17-38-59.jpg": "Вот эту фотку я не могу открыть и не улыбнуться. У тебя тут заразная ухмылка.",
+  "photos/photo_10_2026-12-16_17-38-59.jpg": "Я тут просто фоткаюсь. А ты выпендриваешься.",
+  "photos/photo_11_2026-12-16_17-38-59.jpg": "Если потеряем Валеру, сначала проверяем за четвертками.",
+  "photos/photo_12_2026-12-16_17-38-59.jpg": "Такое серьёзное лицо, будто от этого сообщения зависит судьба всего склада.",
+  "photos/photo_13_2026-12-16_17-38-59.jpg": "И чего такого интересного прочитал в телефоне?",
+  "photos/photo_14_2026-12-16_17-38-59.jpg": "Царь идет ЦАРЬ ИДЕТ",
+  "photos/photo_15_2026-12-16_17-38-59.jpg": "Вот это я понимаю, игровой режим: лежишь как дома, играешь как будто на кону квартира.",
+  "photos/photo_16_2026-12-16_17-38-59.jpg": "Для этой фотки даже счёт знать не надо. Всё написано на лице. Точнее, на ладони.",
+  "photos/photo_17_2026-12-16_17-38-59.jpg": "Взгляд босса, у которого после первой победы внезапно начинается вторая фаза.",
+  "photos/photo_18_2026-12-16_17-38-59.jpg": "Размозня, но моя!",
+  "photos/photo_19_2026-12-16_17-38-59.jpg": "Надо повторить. Я ещё не все катки успел прокомментировать.",
+  "photos/photo_20_2026-12-16_17-38-59.jpg": "И чего ты там показывешь? Радостно тебе?",
+  "photos/photo_21_2026-12-16_17-38-59.jpg": "Твоя прическа топовая. Всегда пушится.",
+  "photos/photo_22_2026-12-16_17-38-59.jpg": "Обожаю, как мы умеем выглядеть на фотках людьми, которым вообще друг до друга нет дела.",
+  "photos/photo_23_2026-12-16_17-38-59.jpg": "И че за кислая мина? Неужели неприятно рано вставать в хаб?",
+  "photos/photo_24_2026-12-16_17-38-59.jpg": "На низком старте?",
+  "photos/photo_25_2026-12-16_17-38-59.jpg": "Я жду тебя всегда, потому что мне нравится проводить с тобой время.",
+  "photos/photo_2026-12-16_18-24-12.jpg": "Вот теперь в правильном месте спишь",
 };
+
+// Подписи из прежней подборки, для которых нужно уточнить кадр.
+// Уснул за столом — Вот тут даже подкалывать не хочется. Просто спи, Валер.
+// Под одеялом — Вот что я называю «доброй ночи»: укрыться с головой, чтобы работа не нашла.
+// Диван и жёлтая подушка — Мне нравится, что с тобой можно просто сидеть рядом. Даже если ты в телефоне, а я ничего не говорю.
+// В креслах под PLAY HARD — Мне нравится, что у нас есть фотки, где вокруг ни одной коробки. Оказывается, мы и так умеем проводить время.
 
 const demoPostcards = [
   { title: 'Один хороший день', note: 'Хорошо, что в моей жизни есть такие дни. И что в них есть ты.' },
@@ -116,11 +155,7 @@ const demoPostcards = [
   { title: 'Почти без плана', note: 'Давай как-нибудь снова просто выйдем из дома и посмотрим, куда нас занесёт.' },
   { title: 'Просто так', note: 'Обычный день, который почему-то хочется запомнить.' }
 ];
-const personalPostcards = Object.entries(photos).map(([image, note], index) => ({
-  image,
-  note,
-  title: "Кадр " + (index + 1),
-}));
+const personalPostcards = Object.entries(photos).map(([image, note]) => ({ image, note }));
 const postcards = personalPostcards.length > 0 ? personalPostcards : demoPostcards;
 
 const colors = [
@@ -135,6 +170,11 @@ const letter = document.querySelector('#letter');
 const letterLink = document.querySelector('#letter-link');
 const found = new Set();
 const renderedCards = postcards.map(() => []);
+const photoOrder = postcards.map((_, index) => index);
+for (let index = photoOrder.length - 1; index > 0; index--) {
+  const other = Math.floor(Math.random() * (index + 1));
+  [photoOrder[index], photoOrder[other]] = [photoOrder[other], photoOrder[index]];
+}
 const cardsPerRun = Math.min(9, Math.max(6, postcards.length));
 let rowCount = 0;
 let paused = false;
@@ -147,7 +187,8 @@ function makeCard(postcard, index, duplicate) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'card';
-  button.setAttribute('aria-label', postcard.title);
+  const cardLabel = postcard.title || 'Перевернуть фото';
+  button.setAttribute('aria-label', cardLabel);
   button.setAttribute('aria-pressed', 'false');
   if (duplicate) {
     button.tabIndex = -1;
@@ -163,7 +204,7 @@ function makeCard(postcard, index, duplicate) {
     <span class="turn">
       <span class="face front" aria-hidden="true">
         <span class="placeholder">${landscape}</span>
-        <span class="caption"><span></span><span class="flip">${flipIcon}<svg class="check" aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span></span>
+        <span class="caption"><span class="flip">${flipIcon}<svg class="check" aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span></span>
       </span>
       <span class="face back" aria-hidden="true">
         <span class="star" aria-hidden="true">✦</span>
@@ -171,7 +212,6 @@ function makeCard(postcard, index, duplicate) {
         <span class="again">Нажми ещё раз, чтобы вернуться</span>
       </span>
     </span>`;
-  button.querySelector('.caption span').textContent = postcard.title;
   button.querySelector('.note').textContent = postcard.note;
   if (postcard.image) {
     const photo = document.createElement('img');
@@ -183,7 +223,7 @@ function makeCard(postcard, index, duplicate) {
   }
   function setOpen(isOpen) {
     button.setAttribute('aria-pressed', String(isOpen));
-    button.setAttribute('aria-label', isOpen ? postcard.title + '. ' + postcard.note : postcard.title);
+    button.setAttribute('aria-label', isOpen ? postcard.note || 'Вернуться к фото' : cardLabel);
   }
   button.addEventListener('click', () => {
     const previous = openCard;
@@ -233,7 +273,7 @@ function makeRow(number) {
     run.className = 'run';
     if (duplicate) run.setAttribute('aria-hidden', 'true');
     for (let column = 0; column < cardsPerRun; column++) {
-      const index = (column + number * 4) % postcards.length;
+      const index = photoOrder[(number * cardsPerRun + column) % photoOrder.length];
       run.append(makeCard(postcards[index], index, duplicate));
     }
     track.append(run);
