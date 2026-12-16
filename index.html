@@ -47,9 +47,10 @@ header .dedication{font:italic 600 clamp(1.35rem,4vw,2rem)/1.2 "Cormorant Garamo
 .letter-dialog{width:min(650px,calc(100% - 24px));max-width:none;max-height:none;overflow:visible;padding:0;border:0;background:transparent;color:inherit}
 .letter-dialog::backdrop{background:#1c2318bf;backdrop-filter:blur(4px)}
 body:has(.letter-dialog[open]){overflow:hidden}
-.letter-stage{position:relative;display:grid;max-height:min(86dvh,780px);isolation:isolate}
-.letter{grid-area:1/1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(23px,6vw,48px);padding-top:58px;background:repeating-linear-gradient(0deg,#fffae9 0 27px,#f6efdb 27px 28px);border:1px solid #ded9c8;box-shadow:0 12px 32px #15181155;text-align:left;border-radius:4px}
-.letter-dialog[open] .letter{animation:unfold 1.65s both}
+.letter-stage{position:relative;height:min(86vh,780px);height:min(86dvh,780px);isolation:isolate}
+.letter-paper{height:100%;border-radius:4px;box-shadow:0 12px 32px #15181155}
+.letter{height:100%;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding:clamp(23px,6vw,48px);padding-top:58px;background:repeating-linear-gradient(0deg,#fffae9 0 27px,#f6efdb 27px 28px);border:1px solid #ded9c8;text-align:left;border-radius:inherit}
+.letter-dialog[open] .letter-paper{animation:unfold 1.65s backwards}
 .envelope{position:absolute;z-index:2;inset:50% auto auto 50%;width:min(77%,340px);aspect-ratio:1.55;transform:translate(-50%,-50%);background:#d6b77d;border-radius:6px;box-shadow:0 12px 28px #15181166;perspective:700px;pointer-events:none}
 .letter-dialog[open] .envelope{animation:envelope-recede 1.65s both}
 .envelope::before,.envelope::after{content:"";position:absolute;inset:0;border-radius:6px}
@@ -67,7 +68,7 @@ body:has(.letter-dialog[open]){overflow:hidden}
   100%{opacity:1;transform:none;clip-path:inset(0)}
 }
 @media(prefers-reduced-motion:reduce){
-  .letter-dialog[open] .letter{animation:none}
+  .letter-dialog[open] .letter-paper{animation:none}
   .envelope{display:none}
 }
 .letter h2{font:600 clamp(2.4rem,8vw,4.2rem)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 .45em}
@@ -116,6 +117,7 @@ body:has(.letter-dialog[open]){overflow:hidden}
 <div class="letter-stage">
 <div class="envelope" aria-hidden="true"><div class="envelope-flap"></div><span class="envelope-seal">✦</span></div>
 <button type="button" class="letter-close" id="letter-close" autofocus>Закрыть</button>
+<div class="letter-paper">
 <article class="letter" id="letter" tabindex="0">
   <h2 id="letter-title">Письмо тебе</h2>
   <p>Ну вот, дошёл до конца списка. А если бы фоток было больше, я бы ещё и не такое забабахал. А ты говорил: «Нафига всё снимать?» Ну… я снимаю всё как раз ради таких моментов. Чтобы потом можно было вернуться и вспомнить, как нам было весело и прикольно.</p>
@@ -130,6 +132,7 @@ body:has(.letter-dialog[open]){overflow:hidden}
   <p>Ещё раз выздоравливай, следи за собой и не перегибай со сменами. Ты мне важен. Я хочу, чтобы ты был счастлив и не переживал из-за всего один. Если будет трудно, скажи. Я постараюсь помочь. Ты же знаешь, я и из кожи вон полезу, лишь бы у тебя всё было хорошо.</p>
   <p>Ещё раз спасибо, что ты есть. Ты замечательный и крутой.</p>
 </article>
+</div>
 </div>
 </dialog>
 <section class="gallery" aria-label="Фотолента"></section>
